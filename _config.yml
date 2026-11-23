@@ -1,7 +1,7 @@
 theme: jekyll-theme-slate
 title: 北川映像 HP
 url: "https://www.kitagawa-eizo.com/"
-gems:
+plugins:
   - jekyll-sitemap
 exclude: 
   - .github/

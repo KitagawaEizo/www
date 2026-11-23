@@ -2,4 +2,4 @@
 layout: null
 ---
 
-Sitemap: www.kitagawa-eizo.com/sitemap.xml
+Sitemap: https://www.kitagawa-eizo.com/sitemap.xml
