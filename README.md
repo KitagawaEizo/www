@@ -15,7 +15,7 @@
 
 ご連絡は電子メールにてお受けしています。以下のアドレス宛てにお願いします。
 
-[contact@kitagawa-eizo.com](mailto:contact@kitagawa-eizo.com)
+`contact@kitagawa-eizo.com`
 
 ## 各種アカウント
 
