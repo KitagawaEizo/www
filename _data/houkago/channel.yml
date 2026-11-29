@@ -1,0 +1,10 @@
+# 「ためになる放課後」チャンネルの基本情報
+# ページ内のリンクや埋め込みはすべてここを参照する
+name: ためになる放課後
+handle: "@HoukagoTechTalk"
+youtube_url: https://www.youtube.com/@HoukagoTechTalk
+# YouTube チャンネル ID（UC で始まる）。最新動画の自動表示に使う
+youtube_channel_id: UCD6TYkfabyh2Dn_5l1yJLXA
+twitter_url: https://x.com/HoukagoTechTalk
+feedback_form_url: https://forms.gle/ZHWrwgsxXK8YFDYL7
+banner: /assets/youtube/houkago/tw_bannar_1500x500.png

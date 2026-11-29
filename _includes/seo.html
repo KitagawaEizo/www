@@ -1,0 +1,18 @@
+{%- comment -%}
+  jekyll-seo-tag の出力に、動画ページ用のサムネイル画像を差し込む。
+  front matter に youtube_id があり image がないページでは、
+  YouTube のサムネイル（https://i.ytimg.com/vi/<youtube_id>/maxresdefault.jpg）を
+  og:image / twitter:image として使い、X のカードを大きい画像の形式にする。
+  image を書いたページは、jekyll-seo-tag の通常の動作のまま。
+{%- endcomment -%}
+{%- capture seo_tags -%}{% seo %}{%- endcapture -%}
+{%- if page.youtube_id and page.image == nil -%}
+  {%- capture yt_thumb -%}https://i.ytimg.com/vi/{{ page.youtube_id }}/maxresdefault.jpg{%- endcapture -%}
+  {%- capture yt_image_tags -%}
+<meta property="og:image" content="{{ yt_thumb }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ yt_thumb }}" />
+  {%- endcapture -%}
+  {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', yt_image_tags -%}
+{%- endif -%}
+{{ seo_tags }}

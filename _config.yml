@@ -1,7 +1,19 @@
 theme: jekyll-theme-slate
 title: 北川映像 HP
-url: "https://www.kitagawa-eizo.com/"
+url: "https://www.kitagawa-eizo.com"
 plugins:
   - jekyll-sitemap
 exclude: 
   - .github/
+collections:
+  houkago:
+    output: true
+    permalink: /youtube/houkago/:name/
+# 公開日時（date）が未来の動画ページは出力しない（公開予約中の動画を先に載せないため）
+future: false
+defaults:
+  - scope:
+      path: ""
+      type: houkago
+    values:
+      layout: houkago-video

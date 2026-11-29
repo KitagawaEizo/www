@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- assign ch = site.data.houkago.channel -%}
+<p class="ep-breadcrumb"><a href="{{ '/youtube/houkago/' | relative_url }}">{{ ch.name }}</a> › 第 {{ page.episode }} 回</p>
+
+<h1>第 {{ page.episode }} 回｜{{ page.title }}</h1>
+<p class="ep-date">公開日：{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</p>
+
+{% include youtube-embed.html id=page.youtube_id title=page.title %}
+
+<p><a href="https://www.youtube.com/watch?v={{ page.youtube_id }}">YouTube で見る</a></p>
+
+{% if page.description %}
+<p>{{ page.description }}</p>
+{% endif %}
+
+{% if page.timestamps %}
+<h2>タイムスタンプ</h2>
+<ul class="ep-timestamps">
+{%- for ts in page.timestamps -%}
+  {%- assign p = ts.t | split: ":" -%}
+  {%- if p.size == 3 -%}
+    {%- assign h = p[0] | times: 3600 -%}{%- assign m = p[1] | times: 60 | plus: h -%}{%- assign sec = p[2] | plus: m -%}
+  {%- else -%}
+    {%- assign m = p[0] | times: 60 -%}{%- assign sec = p[1] | plus: m -%}
+  {%- endif %}
+  <li><a href="https://www.youtube.com/watch?v={{ page.youtube_id }}&amp;t={{ sec }}s">{{ ts.t }}</a> {{ ts.label }}</li>
+{%- endfor %}
+</ul>
+{% endif %}
+
+{{ content }}
+
+{% if page.errata %}
+<h2>訂正・追記</h2>
+<ul>
+{%- for e in page.errata %}
+  <li>{{ e.date | date: "%Y/%m/%d" }}：{{ e.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+{%- endfor %}
+</ul>
+{% endif %}
+
+{%- include houkago-episodes.html -%}{%- assign eps = houkago_eps -%}
+{%- for ep in eps -%}{%- if ep.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 %}
+<nav class="ep-nav">
+  <span>{% if idx > 0 %}<a href="{{ eps[prev_i].url | relative_url }}">← 第 {{ eps[prev_i].episode }} 回　{{ eps[prev_i].title }}</a>{% endif %}</span>
+  <span>{% if eps[next_i] %}<a href="{{ eps[next_i].url | relative_url }}">第 {{ eps[next_i].episode }} 回　{{ eps[next_i].title }} →</a>{% endif %}</span>
+</nav>
+
+<hr>
+<p class="ep-notice">動画の内容は収録時点の情報に基づいています。誤りや古い情報にお気づきの際は、<a href="{{ ch.feedback_form_url }}">おたよりフォーム</a>や YouTube のコメント欄からお知らせください。訂正・追記は、このページの「訂正・追記」欄にも掲載します。</p>
+<p><a href="{{ '/youtube/houkago/' | relative_url }}">トップへ戻る</a></p>

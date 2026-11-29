@@ -1,0 +1,14 @@
+{%- comment -%}
+  YouTube 埋め込み（プライバシー強化モード / 16:9）
+  使い方:
+    {% include youtube-embed.html id="動画ID" title="動画タイトル" %}
+    {% include youtube-embed.html list="再生リストID" title="再生リスト名" %}
+{%- endcomment -%}
+{%- if include.list -%}
+  {%- capture yt_src -%}https://www.youtube-nocookie.com/embed/videoseries?list={{ include.list }}{%- endcapture -%}
+{%- else -%}
+  {%- capture yt_src -%}https://www.youtube-nocookie.com/embed/{{ include.id }}{%- endcapture -%}
+{%- endif -%}
+<div class="video-embed">
+  <iframe src="{{ yt_src }}" title="{{ include.title | default: 'YouTube 動画プレーヤー' | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>

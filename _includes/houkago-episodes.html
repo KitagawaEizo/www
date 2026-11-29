@@ -1,0 +1,10 @@
+{%- comment -%}
+  公開済みの動画ページだけを episode 順に並べて houkago_eps に入れる。
+  （future: false でも site.houkago には公開日前の回が残るため、ここで除外する）
+  使い方: {% include houkago-episodes.html %} の後で houkago_eps を参照
+{%- endcomment -%}
+{%- if site.future -%}
+  {%- assign houkago_eps = site.houkago | sort: "episode" -%}
+{%- else -%}
+  {%- assign houkago_eps = site.houkago | where_exp: "ep", "ep.date <= site.time" | sort: "episode" -%}
+{%- endif -%}
