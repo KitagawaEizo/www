@@ -1,0 +1,15 @@
+---
+# このファイルは Jekyll のビルド時に Liquid で処理され、
+# /data/forms.json として出力される（_data/forms.yml の内容を JSON にしたもの）
+layout: null
+sitemap: false
+---
+{
+{%- for ch in site.data.forms %}
+  {{ ch[0] | jsonify }}: [
+  {%- for f in ch[1] %}
+    { "id": {{ f.id | jsonify }}, "tag": {{ f.tag | jsonify }}, "title": {{ f.title | jsonify }}, "url": {{ f.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ]{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+}

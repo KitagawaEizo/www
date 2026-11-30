@@ -2,6 +2,7 @@
 layout: default
 ---
 {%- assign ch = site.data.houkago.channel -%}
+{%- assign general_form = site.data.forms.houkago | where: "id", 1 | first -%}
 <p class="ep-breadcrumb"><a href="{{ '/youtube/houkago/' | relative_url }}">{{ ch.name }}</a> › 第 {{ page.episode }} 回</p>
 
 <h1>第 {{ page.episode }} 回｜{{ page.title }}</h1>
@@ -50,5 +51,5 @@ layout: default
 </nav>
 
 <hr>
-<p class="ep-notice">動画の内容は収録時点の情報に基づいています。誤りや古い情報にお気づきの際は、<a href="{{ ch.feedback_form_url }}">おたよりフォーム</a>や YouTube のコメント欄からお知らせください。訂正・追記は、このページの「訂正・追記」欄にも掲載します。</p>
+<p class="ep-notice">動画の内容は収録時点の情報に基づいています。誤りや古い情報にお気づきの際は、<a href="{{ general_form.url }}">おたよりフォーム</a>や YouTube のコメント欄からお知らせください。訂正・追記は、このページの「訂正・追記」欄にも掲載します。</p>
 <p><a href="{{ '/youtube/houkago/' | relative_url }}">トップへ戻る</a></p>

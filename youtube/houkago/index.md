@@ -5,6 +5,7 @@ image: /assets/youtube/houkago/tw_bannar_1500x500.png
 ---
 
 {% assign ch = site.data.houkago.channel %}
+{% assign general_form = site.data.forms.houkago | where: "id", 1 | first %}
 
 <img class="channel-banner" src="{{ ch.banner | relative_url }}" alt="{{ ch.name }} チャンネルバナー" width="1500" height="500">
 
@@ -47,6 +48,6 @@ image: /assets/youtube/houkago/tw_bannar_1500x500.png
 
 ## リンク
 
-- YouTube[{{ ch.handle }}]({{ ch.youtube_url }})
-- Twitter[{{ ch.handle }}]({{ ch.twitter_url }})
-- [おたよりフォーム]({{ ch.feedback_form_url }})：ご意見・ご感想・取り上げてほしい話題などをお寄せください。
+- YouTube：[{{ ch.handle }}]({{ ch.youtube_url }})
+- Twitter：[{{ ch.handle }}]({{ ch.twitter_url }})
+- [おたよりフォーム]({{ general_form.url }})：ご意見・ご感想・取り上げてほしい話題などをお寄せください。

@@ -1,0 +1,12 @@
+# フォームの登録簿（links.kitagawa-eizo.com/form の転送先）
+#
+# - 最上位のキーがチャンネル（/form?ch=<キー>）。ここにないチャンネルは 404 になる
+# - id は正の整数、tag は英小文字・数字・ハイフンのみ
+# - どのチャンネルも id: 1 / tag: general を「汎用のおたよりフォーム」とする
+#   （/form?ch=<キー> だけで id・tag を省略した場合も id: 1 として扱われる）
+# - url は Google フォーム（forms.gle / docs.google.com/forms）のみ転送できる
+houkago:
+  - id: 1
+    tag: general
+    title: おたよりフォーム
+    url: https://forms.gle/ZHWrwgsxXK8YFDYL7
