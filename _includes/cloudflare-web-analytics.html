@@ -1,0 +1,8 @@
+{%- comment -%}
+  Cloudflare Web Analytics（www.kitagawa-eizo.com 用）
+  - 発行元: Cloudflare ダッシュボード > Web Analytics > www.kitagawa-eizo.com の JS スニペット
+  - GitHub Pages でのビルド（JEKYLL_ENV=production）のときだけ出力し、手元でのプレビューは計測しない
+{%- endcomment -%}
+{%- if jekyll.environment == "production" %}
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "57dcec996cb541c98b754d60f50d9216"}'></script><!-- End Cloudflare Web Analytics -->
+{%- endif %}
